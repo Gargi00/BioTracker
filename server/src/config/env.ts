@@ -12,6 +12,9 @@ function requiredEnv(name: string): string {
 
 export const env = {
   port: Number(process.env.PORT ?? "3001"),
-  mongoUri: requiredEnv("MONGO_URI")
+  mongoUri: requiredEnv("MONGO_URI"),
+  jwtSecret: requiredEnv("JWT_SECRET"),
+  authUsername: requiredEnv("AUTH_USERNAME"),
+  authPassword: requiredEnv("AUTH_PASSWORD")
 };
 

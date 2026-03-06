@@ -5,7 +5,11 @@ import { buildApp } from "./app";
 async function main(): Promise<void> {
   await connectDb(env.mongoUri);
 
-  const app = buildApp();
+  const app = buildApp({
+    jwtSecret: env.jwtSecret,
+    authUsername: env.authUsername,
+    authPassword: env.authPassword
+  });
 
   app.listen(env.port, () => {
     console.log(`Server listening on port ${env.port}`);
